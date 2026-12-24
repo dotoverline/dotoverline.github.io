@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2iH80bpJ8t0NRJGf0HTENQGMOKbxMELhblTccHbhdCE='; style-src 'sha256-+VekYtv78Ki+4JRc5DevW34BMrhldKHMFv1V5W55Mkc='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KPFyiIFo2n8aB+ivPLkxCtUo4ls3GaslDjoFPcQSr6E='; style-src 'sha256-+VekYtv78Ki+4JRc5DevW34BMrhldKHMFv1V5W55Mkc='; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#b85d4c">
 <title>Roedor serio busca dónde vivir</title>
@@ -42,7 +42,7 @@ li b{flex:none;width:1.7rem;height:1.7rem;border:2.5px solid #3b2a20;border-radi
 <script>(function(){
 var CASA="/k7m2q/aenz7pee/Corroedores.apk",POSTAL=window.POSTAL,T="#3b2a20",RO="#f08a8a";
 var cv=document.getElementById("c"),x=cv.getContext("2d"),hoja=document.getElementById("hoja"),toca=document.getElementById("toca");
-var carta=/^#3\.[\w.-]+$/.test(location.hash)?location.hash:"",android=/Android/i.test(navigator.userAgent),quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
+var carta=/^#3\.[\w.-]+$/.test(location.hash)?location.hash:"",corta=/^#[A-Za-z0-9]{22}$/.test(location.hash)?location.hash.slice(1):"",trae=!!(carta||corta),android=/Android/i.test(navigator.userAgent),quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
 var paso=0,desde=0,luz=.55,pata=0,W,H,u,cx,suelo,t=0;
 function mide(){var d=Math.min(devicePixelRatio||1,3);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);
  u=POSTAL?H/50:Math.min(W/53,H/88);cx=POSTAL?W*.7:W/2;suelo=POSTAL?H*.86:H*.53;toca.style.width=34*u+"px";toca.style.height=34*u+"px";toca.style.top=suelo-31*u+"px"}
@@ -108,7 +108,7 @@ function roedor(){
  O(0,-18,2.6,1.9,RO,.6);O(-.4,-18.4,.8,.45,"#ffd9d9");[-1,1].forEach(function(l){L(l*9,-17.8,l*14.6,-18.6,.35,"rgba(59,42,32,.6)");L(l*9,-16.6,l*14.4,-15.6,.35,"rgba(59,42,32,.6)")});P("M-2.6 -15.6Q-1.3 -14 0 -15.6Q1.3 -14 2.6 -15.6",null,.8);
  // la otra pata: saluda, o entrega la carta
  var px=10.6+pata*5.4,py=-8-pata*7.4+(pata<.5?0:v*.4);L(8,-10.4,px,py,4.2);L(8,-10.4,px,py,2.6,N);
- if(pata>.05&&(carta||POSTAL)){x.save();x.translate(px+3,py-4.4);x.rotate(.12+v*.05);x.scale(pata,pata);R(-6.4,-4.4,12.8,8.8,.7,"#fffbf4",.9);P("M-6.2 -3.9L0 .9L6.2 -3.9",null,.8);x.fillStyle="rgba(120,80,50,.12)";x.fillRect(-5.8,2.6,11.6,1.3);O(0,.6,3.6,3.6,"#e5484d",.6);O(0,.6,1.9,1.9,"#f08a8a");x.restore()}
+ if(pata>.05&&(trae||POSTAL)){x.save();x.translate(px+3,py-4.4);x.rotate(.12+v*.05);x.scale(pata,pata);R(-6.4,-4.4,12.8,8.8,.7,"#fffbf4",.9);P("M-6.2 -3.9L0 .9L6.2 -3.9",null,.8);x.fillStyle="rgba(120,80,50,.12)";x.fillRect(-5.8,2.6,11.6,1.3);O(0,.6,3.6,3.6,"#e5484d",.6);O(0,.6,1.9,1.9,"#f08a8a");x.restore()}
  O(px,py,3.8,3.4,RO,.9);x.restore()
 }
 function pinta(){x.save();x.fillStyle="#1c2340";x.fillRect(0,0,W,H);x.translate(cx,suelo);x.scale(u,u);fondo();roedor();x.restore();
@@ -119,24 +119,32 @@ function pinta(){x.save();x.fillStyle="#1c2340";x.fillRect(0,0,W,H);x.translate(
   x.textAlign="center";x.fillStyle=T;x.font="700 45px Consolas,monospace";x.fillText("ROEDOR SERIO",-2,-118);x.font="700 33px Consolas,monospace";x.fillText("busca dónde vivir",-2,-70);
   x.fillRect(-150,-48,296,3);x.textAlign="left";x.font="500 26px Consolas,monospace";["Come poco.","Corre bastante.","Trae su maleta."].forEach(function(l,k){x.fillStyle=T;x.fillText(l,-112,-6+k*37);O(-134,-14+k*37,12,12,"#e5484d")});x.restore()}}
 var antes=0;function anda(ms){requestAnimationFrame(anda);if(ms-antes<40)return;var d=Math.min((ms-antes)/1000,.1);antes=ms;if(!quieto)t+=d;
- var q=paso>0?1:0,l=[.62,.72,.82,1,.66][paso];pata+=(q-pata)*(quieto?1:d*4);luz+=(l-luz)*(quieto?1:d*1.6);pinta()}
+ var q=paso>0?1:0,l=[.62,.72,.82,1,.66,.66][paso];pata+=(q-pata)*(quieto?1:d*4);luz+=(l-luz)*(quieto?1:d*1.6);pinta()}
 function toc(){try{var A=window.AudioContext||window.webkitAudioContext,a=new A();[0,.17].forEach(function(s){var o=a.createOscillator(),g=a.createGain(),k=a.currentTime+s;o.frequency.setValueAtTime(190,k);o.frequency.exponentialRampToValueAtTime(80,k+.08);g.gain.setValueAtTime(.35,k);g.gain.exponentialRampToValueAtTime(.001,k+.12);o.connect(g);g.connect(a.destination);o.start(k);o.stop(k+.14)})}catch(e){}}
 function guarda(v){try{localStorage.setItem("casa",v)}catch(e){}}
 function lee(){try{return localStorage.getItem("casa")}catch(e){}}
 function E(n,c,s,f){var e=document.createElement(n);if(c)e.className=c;if(s)e.textContent=s;if(f)e.onclick=f;return e}
-function abrir(){var aqui=location.origin+location.pathname;
- location.href="intent://"+location.host+location.pathname+carta+"#Intent;scheme=https;package=app.k7m2q;S.browser_fallback_url="+encodeURIComponent(aqui+"?falta=1"+carta)+";end"}
+// El enlace corto trae solo la clave; la carta está cifrada en este sitio y se abre aquí, en el celular.
+function hex(b){return Array.from(new Uint8Array(b),function(n){return("0"+n.toString(16)).slice(-2)}).join("")}
+function b64(s){return Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),function(c){return c.charCodeAt(0)})}
+function pide(){if(!corta||carta)return Promise.resolve();
+ return crypto.subtle.digest("SHA-256",new TextEncoder().encode("corroedores.carta."+corta)).then(function(h){return fetch("/k7m2q/c/"+hex(h).slice(0,20)+".txt")})
+ .then(function(q){if(!q.ok)throw 0;return q.text()}).then(function(s){var d=b64(s.trim());return crypto.subtle.importKey("raw",b64(corta),"AES-GCM",false,["decrypt"]).then(function(k){return crypto.subtle.decrypt({name:"AES-GCM",iv:d.slice(0,12)},k,d.slice(12))})})
+ .then(function(b){var s=new TextDecoder().decode(b);if(!/^#3\.[\w.-]+$/.test(s))throw 0;carta=s})}
+function abrir(){if(!carta){pide().then(abrir,function(){va(5)});return}
+ location.href="intent://"+location.host+"/k7m2q/visita/"+carta+"#Intent;scheme=https;package=app.k7m2q;S.browser_fallback_url="+encodeURIComponent(location.origin+location.pathname+"?falta=1"+location.hash)+";end"}
 function va(n){paso=n;toca.hidden=n>0;hoja.replaceChildren();hoja.style.animation="none";hoja.offsetWidth;hoja.style.animation="";
  var a=function(){for(var i=0;i<arguments.length;i++)hoja.appendChild(arguments[i])};
  if(n==0)a(E("h1","","Roedor serio busca dónde vivir."),E("p","","Come poco. Corre bastante. Trae su propia maleta."),E("button","b","Pedirle referencias",mira));
- if(n==1){a(E("h1","",carta?"Trae referencias y una carta para ti.":"Trae referencias."),E("p","","Las referencias las escribió de su puño y pata."+(carta?" La carta la entrega cuando tenga techo.":" Son buenísimas.")));
+ if(n==1){a(E("h1","",trae?"Trae referencias y una carta para ti.":"Trae referencias."),E("p","","Las referencias las escribió de su puño y pata."+(trae?" La carta la entrega cuando tenga techo.":" Son buenísimas.")));
   if(android)a(E("button","b","Arrendarle mi celular",function(){va(2)}));else a(E("p","","Este inquilino solo cabe en un celular Android. Abre el mensaje desde allá."))}
- if(n==2){a(E("h1","","El trasteo, en tres pasos."));var o=E("ol");["Toca «Traer el trasteo» y espera a que baje.","Ábrelo. Tu celular pregunta si confías en quien te lo manda: si es así, dile que sí y toca «Instalar».",carta?"No entres todavía. Vuelve aquí, que falta la carta.":"Cuando termine, vuelve aquí."].forEach(function(s,i){var l=E("li");l.append(E("b","",i+1),E("span","",s));o.appendChild(l)});
-  var b=E("a","b","Traer el trasteo",function(){guarda(1);setTimeout(function(){va(3)},1500)});b.href=CASA;if(/^https:/.test(CASA)){b.target="_blank";b.rel="noopener noreferrer"}else b.download="Corroedores.apk";a(o,b)}
- if(n==3){a(E("h1","","¿Ya se acomodó?"));if(carta)a(E("p","","Entonces sí entrega la carta."),E("button","b","Sí. Recibir la carta",abrir));else a(E("p","","Entra por el ícono de Corroedores, entre tus aplicaciones."));a(E("button","c","Todavía no",function(){va(2)}))}
+ if(n==2){a(E("h1","","El trasteo, en tres pasos."));var o=E("ol");["Toca «Traer el trasteo» y espera a que baje.","Ábrelo. Tu celular pregunta si confías en quien te lo manda: si es así, dile que sí y toca «Instalar».",trae?"No entres todavía. Vuelve aquí, que falta la carta.":"Cuando termine, vuelve aquí."].forEach(function(s,i){var l=E("li");l.append(E("b","",i+1),E("span","",s));o.appendChild(l)});
+  var b=E("a","b","Traer el trasteo",function(){guarda(1);setTimeout(function(){va(3)},1500)});b.href=CASA;if(/^https:/.test(CASA)){b.target="_blank";b.rel="noopener noreferrer"}else b.download="Corroedores.apk";a(o,b,E("button","c","Ya vive en mi celular",function(){va(3)}))}
+ if(n==3){a(E("h1","","¿Ya se acomodó?"));if(trae)a(E("p","","Entonces sí entrega la carta."),E("button","b","Sí. Recibir la carta",abrir));else a(E("p","","Entra por el ícono de Corroedores, entre tus aplicaciones."));a(E("button","c","Todavía no",function(){va(2)}))}
+ if(n==5)a(E("h1","","La carta se quedó en el camino."),E("p","","Mira que tengas internet y prueba otra vez."),E("button","b","Pedirla otra vez",abrir));
  if(n==4)a(E("h1","","El trasteo quedó a medias."),E("p","","Todavía no está instalado. Busca «Corroedores» en las descargas de tu celular y ábrelo."),E("button","b","Ya quedó. Recibir la carta",abrir),E("button","c","Traerlo otra vez",function(){va(2)}))}
 function mira(){toc();va(1)}
-toca.onclick=mira;addEventListener("resize",function(){mide();pinta()});mide();
+toca.onclick=mira;pide().catch(function(){});addEventListener("resize",function(){mide();pinta()});mide();
 if(POSTAL){hoja.remove();toca.remove();paso=1;pata=1;luz=.72;t=1.2;pinta();setTimeout(function(){mide();pinta()},300)}else{var ver=window.VER;va(ver!=null?ver:/[?&]falta=1/.test(location.search)?4:android&&lee()?3:0);if(ver!=null){luz=[.62,.72,.82,1,.66][ver];pata=ver?1:0;t=1.2}requestAnimationFrame(anda)}
 })();
 </script>
