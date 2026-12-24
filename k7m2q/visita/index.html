@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kOHnsGDj8ad6NBRFXXOQOarK/KGrgTqPES1Ha36NmQY='; style-src 'sha256-+VekYtv78Ki+4JRc5DevW34BMrhldKHMFv1V5W55Mkc='; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Gb1gPEZUk1grTkERFNzuJBGmYbtFGFinvRiNQD+sVoQ='; style-src 'sha256-zMf4orZX6GQXxKFwrI/XdeV+BBNj+pidMrhMsd561zw='; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#b85d4c">
 <title>Roedor serio busca dónde vivir</title>
@@ -30,6 +30,7 @@ ol{list-style:none;margin:.8rem 0 0;padding:0;text-align:left;font-size:.88rem;f
 li{display:flex;gap:.7rem;margin:.6rem 0 0}
 li b{flex:none;width:1.7rem;height:1.7rem;border:2.5px solid #3b2a20;border-radius:50%;background:#ffd166;text-align:center;line-height:1.45rem}
 .b{display:block;width:100%;margin:1rem 0 0;padding:13px 16px;font:inherit;color:inherit;text-decoration:none;background:#f2a65a;border:3px solid #3b2a20;border-radius:12px;cursor:pointer}
+.d{background:#fff1df;margin-top:.6rem}
 .b:active{transform:translateY(2px)}
 .c{display:block;width:100%;margin:.5rem 0 0;padding:10px;font:inherit;font-size:.85rem;color:inherit;background:none;border:0;text-decoration:underline;cursor:pointer}
 @media(prefers-reduced-motion:reduce){#hoja{animation:none}}
@@ -121,8 +122,8 @@ function pinta(){x.save();x.fillStyle="#1c2340";x.fillRect(0,0,W,H);x.translate(
 var antes=0;function anda(ms){requestAnimationFrame(anda);if(ms-antes<40)return;var d=Math.min((ms-antes)/1000,.1);antes=ms;if(!quieto)t+=d;
  var q=paso>0?1:0,l=[.62,.72,.82,1,.66,.66][paso];pata+=(q-pata)*(quieto?1:d*4);luz+=(l-luz)*(quieto?1:d*1.6);pinta()}
 function toc(){try{var A=window.AudioContext||window.webkitAudioContext,a=new A();[0,.17].forEach(function(s){var o=a.createOscillator(),g=a.createGain(),k=a.currentTime+s;o.frequency.setValueAtTime(190,k);o.frequency.exponentialRampToValueAtTime(80,k+.08);g.gain.setValueAtTime(.35,k);g.gain.exponentialRampToValueAtTime(.001,k+.12);o.connect(g);g.connect(a.destination);o.start(k);o.stop(k+.14)})}catch(e){}}
-function guarda(v){try{localStorage.setItem("casa",v)}catch(e){}}
-function lee(){try{return localStorage.getItem("casa")}catch(e){}}
+function guarda(){try{localStorage.removeItem("casa");sessionStorage.setItem("trasteo",Date.now())}catch(e){}}
+function lee(){try{return Date.now()-sessionStorage.getItem("trasteo")<18e5}catch(e){}}
 function E(n,c,s,f){var e=document.createElement(n);if(c)e.className=c;if(s)e.textContent=s;if(f)e.onclick=f;return e}
 // El enlace corto trae solo una frase: es la clave. La carta está cifrada en este sitio y se abre aquí, en el celular.
 function hex(b){return Array.from(b,function(n){return("0"+n.toString(16)).slice(-2)}).join("")}
@@ -140,10 +141,10 @@ function va(n){paso=n;toca.hidden=n>0;hoja.replaceChildren();hoja.style.animatio
  if(n==1){a(E("h1","",trae?"Trae referencias y una carta para ti.":"Trae referencias."),E("p","","Las referencias las escribió de su puño y pata."+(trae?" La carta la entrega cuando tenga techo.":" Son buenísimas.")));
   if(android)a(E("button","b","Arrendarle mi celular",function(){va(2)}));else a(E("p","","Este inquilino solo cabe en un celular Android. Abre el mensaje desde allá."))}
  if(n==2){a(E("h1","","El trasteo, en tres pasos."));var o=E("ol");["Toca «Traer el trasteo» y espera a que baje.","Ábrelo. Tu celular pregunta si confías en quien te lo manda: si es así, dile que sí y toca «Instalar».",trae?"No entres todavía. Vuelve aquí, que falta la carta.":"Cuando termine, vuelve aquí."].forEach(function(s,i){var l=E("li");l.append(E("b","",i+1),E("span","",s));o.appendChild(l)});
-  var b=E("a","b","Traer el trasteo",function(){guarda(1);setTimeout(function(){va(3)},1500)});b.href=CASA;if(/^https:/.test(CASA)&&!/\.apk$/.test(CASA)){b.target="_blank";b.rel="noopener noreferrer"}else b.download="Corroedores.apk";a(o,b,E("button","c","Ya vive en mi celular",function(){va(3)}))}
- if(n==3){a(E("h1","","¿Ya se acomodó?"));if(trae)a(E("p","","Entonces sí entrega la carta."),E("button","b","Sí. Recibir la carta",abrir));else a(E("p","","Entra por el ícono de Corroedores, entre tus aplicaciones."));a(E("button","c","Todavía no",function(){va(2)}))}
+  var b=E("a","b","Traer el trasteo",function(){guarda();setTimeout(function(){va(3)},1500)});b.href=CASA;if(/^https:/.test(CASA)&&!/\.apk$/.test(CASA)){b.target="_blank";b.rel="noopener noreferrer"}else b.download="Corroedores.apk";a(o,b,E("button","c","Ya vive en mi celular",function(){va(3)}))}
+ if(n==3){a(E("h1","","¿Ya se acomodó?"));if(trae)a(E("p","","Entonces sí entrega la carta."),E("button","b","Sí. Recibir la carta",abrir));else a(E("p","","Entra por el ícono de Corroedores, entre tus aplicaciones."));a(E("button","b d","Todavía no. Traer el trasteo",function(){va(2)}))}
  if(n==5)a(E("h1","","La carta se quedó en el camino."),E("p","","Mira que tengas internet y prueba otra vez."),E("button","b","Pedirla otra vez",abrir));
- if(n==4)a(E("h1","","El trasteo quedó a medias."),E("p","","Todavía no está instalado. Busca «Corroedores» en las descargas de tu celular y ábrelo."),E("button","b","Ya quedó. Recibir la carta",abrir),E("button","c","Traerlo otra vez",function(){va(2)}))}
+ if(n==4)a(E("h1","","El trasteo quedó a medias."),E("p","","Todavía no está instalado. Si ya lo descargaste, busca «Corroedores» en las descargas y ábrelo. Si no, tráelo otra vez."),E("button","b","Traer el trasteo",function(){va(2)}),E("button","b d","Ya quedó. Recibir la carta",abrir))}
 function mira(){toc();va(1)}
 toca.onclick=mira;pide().catch(function(){});addEventListener("resize",function(){mide();pinta()});mide();
 if(POSTAL){hoja.remove();toca.remove();paso=1;pata=1;luz=.72;t=1.2;pinta();setTimeout(function(){mide();pinta()},300)}else{var ver=window.VER;va(ver!=null?ver:/[?&]falta=1/.test(location.search)?4:android&&lee()?3:0);if(ver!=null){luz=[.62,.72,.82,1,.66][ver];pata=ver?1:0;t=1.2}requestAnimationFrame(anda)}
