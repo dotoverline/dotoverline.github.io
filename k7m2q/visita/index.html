@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2iH80bpJ8t0NRJGf0HTENQGMOKbxMELhblTccHbhdCE='; style-src 'sha256-+VekYtv78Ki+4JRc5DevW34BMrhldKHMFv1V5W55Mkc='; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#b85d4c">
+<title>Roedor serio busca dónde vivir</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Roedor serio busca dónde vivir">
+<meta property="og:description" content="Come poco. Corre bastante. Trae su propia maleta.">
+<meta property="og:url" content="https://dotoverline.github.io/k7m2q/visita/">
+<meta property="og:image" content="https://dotoverline.github.io/k7m2q/visita/tarjeta.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<style>:root{color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#1c2340;overflow:hidden}
+body{font:700 16px/1.45 ui-monospace,"Roboto Mono",Menlo,Consolas,monospace;color:#3b2a20}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#toca{position:fixed;left:50%;transform:translateX(-50%);border:0;background:none;padding:0;border-radius:40%;-webkit-tap-highlight-color:transparent;cursor:pointer}
+#toca:focus-visible{outline:4px solid #ffd166}
+#hoja{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92vw,26rem);max-height:58vh;overflow:auto;padding:18px 20px;background:#fffbf4;border:4px solid #3b2a20;border-radius:16px;text-align:center;animation:sube .5s ease-out}
+@keyframes sube{from{transform:translate(-50%,24px);opacity:0}}
+h1{font-size:1.15rem;line-height:1.35;margin:0}
+p{margin:.6rem 0 0;font-size:.92rem;font-weight:500}
+ol{list-style:none;margin:.8rem 0 0;padding:0;text-align:left;font-size:.88rem;font-weight:500}
+li{display:flex;gap:.7rem;margin:.6rem 0 0}
+li b{flex:none;width:1.7rem;height:1.7rem;border:2.5px solid #3b2a20;border-radius:50%;background:#ffd166;text-align:center;line-height:1.45rem}
+.b{display:block;width:100%;margin:1rem 0 0;padding:13px 16px;font:inherit;color:inherit;text-decoration:none;background:#f2a65a;border:3px solid #3b2a20;border-radius:12px;cursor:pointer}
+.b:active{transform:translateY(2px)}
+.c{display:block;width:100%;margin:.5rem 0 0;padding:10px;font:inherit;font-size:.85rem;color:inherit;background:none;border:0;text-decoration:underline;cursor:pointer}
+@media(prefers-reduced-motion:reduce){#hoja{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<button id="toca" aria-label="El roedor. Tócalo para pedirle referencias."></button>
+<main id="hoja" aria-live="polite"></main>
+<script>(function(){
+var CASA="/k7m2q/aenz7pee/Corroedores.apk",POSTAL=window.POSTAL,T="#3b2a20",RO="#f08a8a";
+var cv=document.getElementById("c"),x=cv.getContext("2d"),hoja=document.getElementById("hoja"),toca=document.getElementById("toca");
+var carta=/^#3\.[\w.-]+$/.test(location.hash)?location.hash:"",android=/Android/i.test(navigator.userAgent),quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
+var paso=0,desde=0,luz=.55,pata=0,W,H,u,cx,suelo,t=0;
+function mide(){var d=Math.min(devicePixelRatio||1,3);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);
+ u=POSTAL?H/50:Math.min(W/53,H/88);cx=POSTAL?W*.7:W/2;suelo=POSTAL?H*.86:H*.53;toca.style.width=34*u+"px";toca.style.height=34*u+"px";toca.style.top=suelo-31*u+"px"}
+function mez(a,b,f){var o="#";for(var i=1;i<7;i+=2){var p=parseInt(a.substr(i,2),16),q=parseInt(b.substr(i,2),16);o+=("0"+Math.round(p+(q-p)*f).toString(16)).slice(-2)}return o}
+function R(a,b,w,h,r,f,g){x.beginPath();x.roundRect(a,b,w,h,r);if(f){x.fillStyle=f;x.fill()}if(g){x.lineWidth=g;x.strokeStyle=T;x.stroke()}}
+function O(a,b,w,h,f,g){x.beginPath();x.ellipse(a,b,w/2,h/2,0,0,7);if(f){x.fillStyle=f;x.fill()}if(g){x.lineWidth=g;x.strokeStyle=T;x.stroke()}}
+function L(a,b,c,d,g,f){x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.lineWidth=g;x.lineCap="round";x.strokeStyle=f||T;x.stroke()}
+function P(s,f,g){var p=new Path2D(s);if(f){x.fillStyle=f;x.fill(p)}if(g){x.lineWidth=g;x.lineJoin="round";x.strokeStyle=T;x.stroke(p)}return p}
+function fondo(){
+ var pared=mez("#6d4256","#d9694a",luz),som=mez("#5a364b","#c25a3e",luz),iz=-cx/u-2,an=W/u+4,te=-suelo/u-2;
+ x.fillStyle=pared;x.fillRect(iz,te,an,-te+2);
+ x.fillStyle=som;for(var f=0,y=-4;y>te;y-=6,f++)for(var i=Math.floor(iz/14);i*14<iz+an;i++)if((i*7+f*5)%4==0)x.fillRect(i*14+(f%2)*7,y,6,.7);
+ x.fillStyle=mez("#3b3560","#3fa39a",luz);x.fillRect(iz,-9,an,9);x.fillStyle=T;x.fillRect(iz,-9.6,an,.8);
+ for(var z0=Math.floor(iz/9)*9;z0<iz+an;z0+=9){P("M"+(z0+4.5)+" -7.6L"+(z0+7.3)+" -4.4L"+(z0+4.5)+" -1.2L"+(z0+1.7)+" -4.4Z",mez("#8a6a5a","#ffd166",luz));O(z0+4.5,-4.4,2.1,2.1,mez("#7a3b4a","#e5484d",luz));O(z0,-4.4,1,1,mez("#8d8296","#fff1df",luz))}
+ x.fillStyle="rgba(255,255,255,.16)";x.fillRect(iz,-8.8,an,.7);
+ // la puerta, con la rendija por donde sale luz
+ R(-16,-47,32,47.5,[3,3,0,0],T);R(-14.6,-45.6,29.2,46,[2,2,0,0],mez("#2f5a63","#3fa39a",luz));
+ for(var k=0;k<2;k++)for(var j=0;j<2;j++){R(-12+k*12.6,-43+j*21,11.4,18,1,mez("#274c55","#348c84",luz),.8)}
+ x.fillStyle="rgba(255,255,255,.16)";for(k=0;k<2;k++)for(j=0;j<2;j++)x.fillRect(-10.8+k*12.6,-41.8+j*21,9,.6);
+ x.fillStyle="rgba(20,30,40,.16)";x.fillRect(8.6,-45.6,6,45.6);O(11.9,-22,2.4,2.4,"#ffd166",.8);O(11.5,-22.4,.7,.7,"#fff6dc");x.fillStyle="#ffe6a3";x.fillRect(-14.6,-.9,29.2,1);
+ // el letrero
+ L(0,-45.5,-7,-41.5,.6);L(0,-45.5,7,-41.5,.6);var ya=paso==3;R(-12.4,-40.4,26,7.4,1,"rgba(20,24,34,.28)");R(-13,-41.8,26,7.4,1,ya?"#6bbf59":"#ffd166",1);R(-11.9,-40.8,23.8,5.4,.5,null);x.lineWidth=.35;x.strokeStyle="rgba(59,42,32,.55)";x.stroke();[-1,1].forEach(function(l){O(l*11,-38.1,.8,.8,T)});
+ x.fillStyle=T;x.textAlign="center";x.font="700 3.3px ui-monospace,Consolas,monospace";x.fillText(ya?"ARRENDADO":"SE ARRIENDA",0,-36.9);
+ // bombillitos: es diciembre
+ x.lineWidth=.5;x.strokeStyle=T;for(var b0=Math.floor(iz/20)*20;b0<iz+an;b0+=20){x.beginPath();x.moveTo(b0,-52);x.quadraticCurveTo(b0+10,-47.5,b0+20,-52);x.stroke();
+  for(var b=1;b<5;b++){var f1=b/5,by=-52+f1*(1-f1)*9,co=["#e5484d","#ffd166","#5aa9e6","#6bbf59"][(b+(quieto?0:Math.floor(t*1.4)))%4];x.globalAlpha=.22;O(b0+20*f1,by+1.1,5,5.4,co);x.globalAlpha=1;O(b0+20*f1,by+1.1,1.7,2.3,co,.4);O(b0+20*f1-.3,by+.6,.4,.6,"#fff")}}
+ if(!POSTAL&&te<-53){for(var tj=Math.floor(iz/5)*5;tj<iz+an;tj+=5){R(tj,te-2,5,5.2,[0,0,2.5,2.5],mez("#8a4436","#c9704a",luz),.7);x.fillStyle="rgba(255,255,255,.18)";x.fillRect(tj+1.2,te+.2,.7,1.6)}}
+ // piso y tapete
+ x.fillStyle=mez("#4a3a52","#e7c3a4",luz);x.fillRect(iz,0,an,(H-suelo)/u+2);x.fillStyle=T;x.fillRect(iz,-.3,an,.7);
+ x.fillStyle="rgba(255,240,200,"+.2*luz+")";x.beginPath();x.ellipse(-2,9,34,9,0,0,7);x.fill();x.strokeStyle=mez("#3d2f46","#cfa583",luz);x.lineWidth=.5;for(var g=iz-(iz%11);g<iz+an;g+=11){x.beginPath();x.moveTo(g,.5);x.lineTo(g*1.9,40);x.stroke()}for(var h of[9,20,34]){x.beginPath();x.moveTo(iz,h);x.lineTo(iz+an,h);x.stroke()}
+ P("M-19 1.6H19L22 8.4H-22Z",mez("#7a4a3a","#c9704a",luz),.9);P("M-16.6 3H16.6L18.6 7H-18.6Z",null,.4);for(var fl=-21;fl<22;fl+=2.1)L(fl,8.8,fl,10,.6,mez("#5e382c","#8a5a3b",luz));
+ // farol, con su luz
+ var fx=-19.6,fy=-34,v=1+Math.sin(t*2.3)*.03,z=x.createRadialGradient(fx,fy,1,fx,fy,40*v);z.addColorStop(0,"rgba(255,214,130,"+(.62-.45*luz)+")");z.addColorStop(1,"rgba(255,214,130,0)");x.fillStyle=z;x.fillRect(iz,te,an,-te+40);
+ L(fx,fy-6,fx,fy-3,1);R(fx-2.3,fy-3,4.6,6.6,.8,"#ffe6a3",.9);P("M"+(fx-3.2)+" "+(fy-3)+"L"+fx+" "+(fy-6)+"L"+(fx+3.2)+" "+(fy-3)+"Z",T);
+ if(luz<.6)for(var m=0;m<2;m++){var a=t*(1.3+m*.4)+m*3;O(fx+Math.cos(a)*(5+m*2),fy+Math.sin(a*1.7)*4,.9,.6,"#fff1df")}
+ // matera
+ x.save();x.translate(22.6,.6);x.scale(.74,.74);x.translate(-21,-.6);O(22,.8,13,2.2,"rgba(30,18,24,.25)");var mx=21;for(var n=-2;n<3;n++){x.save();x.translate(mx,-7);x.rotate(n*.42+Math.sin(t*.8+n)*.02);P("M0 0Q-2.6 -6 0 -11Q2.6 -6 0 0Z",mez("#3f6b50","#6bbf59",luz),.7);x.restore()}
+ P("M16.8 -7.4H25.2L24 .6H18Z","#c9704a",.9);R(16.2,-8.6,9.6,2.4,.6,"#d9853b",.9);x.fillStyle="rgba(255,255,255,.25)";x.fillRect(18.4,-5.6,.9,4.6);x.restore()
+}
+function roedor(){
+ var N="#f2a65a",D="#d9853b",C="#fff1df",a=Math.sin(t*2.4)*.25,v=Math.sin(t*5)*.8*pata,cierra=!quieto&&t%3.7<.14,sal=quieto?0:Math.max(0,Math.sin(t*2.2))*.25;
+ x.save();x.translate(1,4.6);x.scale(.93,.93);O(-3,.5,40,3.2,"rgba(30,18,24,.3)");
+ // la maleta, con sus calcomanías
+ x.lineWidth=2.4;x.strokeStyle=T;x.beginPath();x.roundRect(-20,-13.6,6,5,1.6);x.stroke();x.lineWidth=1;x.strokeStyle="#c98b5a";x.stroke();
+ R(-25,-10.8,16,11,1.8,"#8a5a3b",1);x.fillStyle="#c98b5a";x.fillRect(-22.6,-10.3,1.8,10);x.fillRect(-13.2,-10.3,1.8,10);
+ x.fillStyle="rgba(255,255,255,.18)";x.fillRect(-23.6,-9.9,13.2,.7);x.fillStyle="rgba(40,20,10,.22)";x.fillRect(-24.3,-1.8,14.6,1.5);O(-21.7,-7,1.5,1.5,"#ffd166",.4);O(-12.3,-7,1.5,1.5,"#ffd166",.4);
+ x.save();x.translate(-17,-8);x.rotate(.1);[["#ffd166",-1.3,1.3],["#4c8fd0",0,.7],["#e5484d",.7,.7]].forEach(function(b){x.fillStyle=b[0];x.fillRect(-2,b[1],4,b[2])});R(-2,-1.3,4,2.7,.2,null,.4);x.restore();
+ x.save();x.translate(-17.3,-3.7);x.rotate(-.12);R(-2.9,-2,5.8,4,.5,"#fffbf4",.5);O(-.9,0,1.9,1.9,"#e5484d");L(1,-.6,2,-.6,.5);L(1,.6,2,.6,.5);x.restore();
+ // cuerpo
+ P("M8.6 -3q5 .4 5 -2.6",null,3);x.strokeStyle=RO;x.lineWidth=1.5;x.stroke(new Path2D("M8.6 -3q5 .4 5 -2.6"));
+ P("M-9 -13Q-12 -1 -7 -.4H7Q12 -1 9 -13Z",N,1.1);x.save();x.clip(new Path2D("M-9 -13Q-12 -1 -7 -.4H7Q12 -1 9 -13Z"));O(0,-5,11,10,C);O(8.6,-6,6,16,"rgba(150,70,30,.2)");O(0,-11.6,19,5,"rgba(150,70,30,.24)");x.restore();[-1,1].forEach(function(l){for(var d=-1;d<2;d++)L(l*4.6+d*1.5,.9,l*4.6+d*1.5,.2,.5)});
+ O(-4.6,-.5,7.4,4,RO,1);O(4.6,-.5,7.4,4,RO,1);
+ // dorsal
+ x.save();x.translate(0,-7.4);R(-4.6,-2.6,9.2,5.6,.5,"#fffbf4",.6);x.fillStyle=T;x.textAlign="center";x.font="700 3.2px ui-monospace,Consolas,monospace";x.fillText("42K",0,1.5);x.restore();
+ L(-8,-10.4,-15.6,-12.2,4.2);L(-8,-10.4,-15.6,-12.2,2.6,N);O(-16.6,-12.3,3.6,3.2,RO,.9);
+ // cabeza
+ x.translate(0,-a-sal);
+ [-1,1].forEach(function(l){O(l*9.3,-30,8.4,8.4,N,1.1);O(l*9.3,-29.8,4.6,4.6,RO)});
+ P("M-3 -31.6Q-4.6 -35 -1.4 -36Q-1.6 -34 0 -33.4Q1.2 -35.6 3.4 -35Q1.8 -33.4 3 -31.6Z",N,1);var cab="M0 -32.4C8.6 -32.4 13 -27 13.2 -20.4C13.4 -13.6 8 -10.6 0 -10.6C-8 -10.6 -13.4 -13.6 -13.2 -20.4C-13 -27 -8.6 -32.4 0 -32.4Z",q=P(cab,N);
+ x.save();x.clip(q);O(11.6,-19,8,24,"rgba(150,70,30,.17)");O(0,-12.4,24,14.4,C);O(0,-16.6,9,9,C);O(2,-9.6,24,4,"rgba(200,130,80,.22)");P("M-14 -28.6Q0 -31.6 14 -28.6V-24.8Q0 -27.8 -14 -24.8Z","#e5484d",.9);P("M-14 -26.8Q0 -29.8 14 -26.8",null,.1);x.strokeStyle="#fffbf4";x.lineWidth=.8;x.stroke(new Path2D("M-14 -26.7Q0 -29.7 14 -26.7"));P("M-14 -24.3Q0 -27.3 14 -24.3V-23.4Q0 -26.4 -14 -23.4Z","rgba(120,50,20,.25)");x.restore();P(cab,null,1.1);
+ var on=quieto?0:Math.sin(t*3)*.6;P("M-12.2 -26.4Q-16 "+(-29.4+on)+" -19.4 "+(-28.4+on)+"L-17.6 "+(-26+on*.6)+"Q-15 -26.6 -12.4 -24.8Z","#e5484d",.8);P("M-12.2 -25.6Q-15.6 "+(-25+on)+" -18 "+(-21.6-on)+"L-15.4 "+(-21.4-on)+"Q-14.6 -23.6 -12.4 -24.4Z","#c93b45",.8);O(-12.6,-25.4,2.4,2.8,"#e5484d",.8);
+ [-1,1].forEach(function(l){O(l*8.4,-16.4,3.8,2.4,"rgba(240,138,138,.6)");if(cierra)P("M"+(l*5.4-1.7)+" -20.4q1.7 1.4 3.4 0",null,.9);else{O(l*5.4,-20.6,3.2,3.9,T);O(l*5.4-.5,-21.6,1.2,1.2,"#fff");O(l*5.4+.6,-19.6,.6,.6,"#fff")}});
+ O(0,-18,2.6,1.9,RO,.6);O(-.4,-18.4,.8,.45,"#ffd9d9");[-1,1].forEach(function(l){L(l*9,-17.8,l*14.6,-18.6,.35,"rgba(59,42,32,.6)");L(l*9,-16.6,l*14.4,-15.6,.35,"rgba(59,42,32,.6)")});P("M-2.6 -15.6Q-1.3 -14 0 -15.6Q1.3 -14 2.6 -15.6",null,.8);
+ // la otra pata: saluda, o entrega la carta
+ var px=10.6+pata*5.4,py=-8-pata*7.4+(pata<.5?0:v*.4);L(8,-10.4,px,py,4.2);L(8,-10.4,px,py,2.6,N);
+ if(pata>.05&&(carta||POSTAL)){x.save();x.translate(px+3,py-4.4);x.rotate(.12+v*.05);x.scale(pata,pata);R(-6.4,-4.4,12.8,8.8,.7,"#fffbf4",.9);P("M-6.2 -3.9L0 .9L6.2 -3.9",null,.8);x.fillStyle="rgba(120,80,50,.12)";x.fillRect(-5.8,2.6,11.6,1.3);O(0,.6,3.6,3.6,"#e5484d",.6);O(0,.6,1.9,1.9,"#f08a8a");x.restore()}
+ O(px,py,3.8,3.4,RO,.9);x.restore()
+}
+function pinta(){x.save();x.fillStyle="#1c2340";x.fillRect(0,0,W,H);x.translate(cx,suelo);x.scale(u,u);fondo();roedor();x.restore();
+ if(POSTAL){var e=H/630;x.save();x.scale(e,e);x.translate(268,262);x.rotate(-.035);R(-206,-186,424,372,4,"rgba(40,20,20,.28)");R(-214,-196,424,316,4,"#fffbf4",5);
+  for(var s=0;s<7;s++){if(s==4)continue;x.save();x.translate(-214+s*60.6,120);x.rotate((s-3)*.012);R(0,0,58,66,2,"#fffbf4",3);x.translate(29,33);x.rotate(-Math.PI/2);x.fillStyle=T;x.textAlign="center";x.font="700 21px Consolas,monospace";x.fillText("yo sí",0,7);x.restore()}
+  x.fillStyle="#fffbf4";x.fillRect(-211,112,418,10);
+  x.save();x.rotate(-.02);R(-46,-218,92,34,2,"rgba(255,209,102,.92)");x.restore();
+  x.textAlign="center";x.fillStyle=T;x.font="700 45px Consolas,monospace";x.fillText("ROEDOR SERIO",-2,-118);x.font="700 33px Consolas,monospace";x.fillText("busca dónde vivir",-2,-70);
+  x.fillRect(-150,-48,296,3);x.textAlign="left";x.font="500 26px Consolas,monospace";["Come poco.","Corre bastante.","Trae su maleta."].forEach(function(l,k){x.fillStyle=T;x.fillText(l,-112,-6+k*37);O(-134,-14+k*37,12,12,"#e5484d")});x.restore()}}
+var antes=0;function anda(ms){requestAnimationFrame(anda);if(ms-antes<40)return;var d=Math.min((ms-antes)/1000,.1);antes=ms;if(!quieto)t+=d;
+ var q=paso>0?1:0,l=[.62,.72,.82,1,.66][paso];pata+=(q-pata)*(quieto?1:d*4);luz+=(l-luz)*(quieto?1:d*1.6);pinta()}
+function toc(){try{var A=window.AudioContext||window.webkitAudioContext,a=new A();[0,.17].forEach(function(s){var o=a.createOscillator(),g=a.createGain(),k=a.currentTime+s;o.frequency.setValueAtTime(190,k);o.frequency.exponentialRampToValueAtTime(80,k+.08);g.gain.setValueAtTime(.35,k);g.gain.exponentialRampToValueAtTime(.001,k+.12);o.connect(g);g.connect(a.destination);o.start(k);o.stop(k+.14)})}catch(e){}}
+function guarda(v){try{localStorage.setItem("casa",v)}catch(e){}}
+function lee(){try{return localStorage.getItem("casa")}catch(e){}}
+function E(n,c,s,f){var e=document.createElement(n);if(c)e.className=c;if(s)e.textContent=s;if(f)e.onclick=f;return e}
+function abrir(){var aqui=location.origin+location.pathname;
+ location.href="intent://"+location.host+location.pathname+carta+"#Intent;scheme=https;package=app.k7m2q;S.browser_fallback_url="+encodeURIComponent(aqui+"?falta=1"+carta)+";end"}
+function va(n){paso=n;toca.hidden=n>0;hoja.replaceChildren();hoja.style.animation="none";hoja.offsetWidth;hoja.style.animation="";
+ var a=function(){for(var i=0;i<arguments.length;i++)hoja.appendChild(arguments[i])};
+ if(n==0)a(E("h1","","Roedor serio busca dónde vivir."),E("p","","Come poco. Corre bastante. Trae su propia maleta."),E("button","b","Pedirle referencias",mira));
+ if(n==1){a(E("h1","",carta?"Trae referencias y una carta para ti.":"Trae referencias."),E("p","","Las referencias las escribió de su puño y pata."+(carta?" La carta la entrega cuando tenga techo.":" Son buenísimas.")));
+  if(android)a(E("button","b","Arrendarle mi celular",function(){va(2)}));else a(E("p","","Este inquilino solo cabe en un celular Android. Abre el mensaje desde allá."))}
+ if(n==2){a(E("h1","","El trasteo, en tres pasos."));var o=E("ol");["Toca «Traer el trasteo» y espera a que baje.","Ábrelo. Tu celular pregunta si confías en quien te lo manda: si es así, dile que sí y toca «Instalar».",carta?"No entres todavía. Vuelve aquí, que falta la carta.":"Cuando termine, vuelve aquí."].forEach(function(s,i){var l=E("li");l.append(E("b","",i+1),E("span","",s));o.appendChild(l)});
+  var b=E("a","b","Traer el trasteo",function(){guarda(1);setTimeout(function(){va(3)},1500)});b.href=CASA;if(/^https:/.test(CASA)){b.target="_blank";b.rel="noopener noreferrer"}else b.download="Corroedores.apk";a(o,b)}
+ if(n==3){a(E("h1","","¿Ya se acomodó?"));if(carta)a(E("p","","Entonces sí entrega la carta."),E("button","b","Sí. Recibir la carta",abrir));else a(E("p","","Entra por el ícono de Corroedores, entre tus aplicaciones."));a(E("button","c","Todavía no",function(){va(2)}))}
+ if(n==4)a(E("h1","","El trasteo quedó a medias."),E("p","","Todavía no está instalado. Busca «Corroedores» en las descargas de tu celular y ábrelo."),E("button","b","Ya quedó. Recibir la carta",abrir),E("button","c","Traerlo otra vez",function(){va(2)}))}
+function mira(){toc();va(1)}
+toca.onclick=mira;addEventListener("resize",function(){mide();pinta()});mide();
+if(POSTAL){hoja.remove();toca.remove();paso=1;pata=1;luz=.72;t=1.2;pinta();setTimeout(function(){mide();pinta()},300)}else{var ver=window.VER;va(ver!=null?ver:/[?&]falta=1/.test(location.search)?4:android&&lee()?3:0);if(ver!=null){luz=[.62,.72,.82,1,.66][ver];pata=ver?1:0;t=1.2}requestAnimationFrame(anda)}
+})();
+</script>
+</body>
+</html>
