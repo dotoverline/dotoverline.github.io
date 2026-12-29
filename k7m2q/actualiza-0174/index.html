@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-M0jfeOPytJCRiWiGPLgHRDWg6pcP7TxWCM9NR3NJFoA='; style-src 'sha256-zMf4orZX6GQXxKFwrI/XdeV+BBNj+pidMrhMsd561zw='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YhppBDBo80QLMzeolBydrBBE6leAymo4RbzGh/Z+ky8='; style-src 'sha256-zMf4orZX6GQXxKFwrI/XdeV+BBNj+pidMrhMsd561zw='; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#b85d4c">
 <title>Roedor serio trajo más cosas</title>
@@ -133,7 +133,7 @@ function va(n){paso=n;toca.hidden=n>0;hoja.replaceChildren();hoja.style.animatio
   if(android)a(E("button","b","Actualizar",function(){va(2)}));else a(E("p","","Se instala en el celular Android: abre el mensaje desde allá. Aquí solo se puede bajar el archivo."),baja("Bajar el archivo"))}
  if(n==2){a(E("h1","","Actualizar, en tres pasos."));var o=E("ol");["Toca «Traer lo nuevo» y espera a que baje «Corroedores-nuevo-0.174».","Ábrelo. Tu celular pregunta si confías en quien te lo manda: si es así, dile que sí y toca «Actualizar».","No borres la app que ya tienes: ahí está todo lo suyo."].forEach(function(s,i){var l=E("li");l.append(E("b","",i+1),E("span","",s));o.appendChild(l)});
   a(o,baja("Traer lo nuevo",function(){guarda();setTimeout(function(){va(3)},1500)}),E("button","c","Ya lo bajé",function(){va(3)}))}
- if(n==3)a(E("h1","","¿Ya se acomodó?"),E("p","","Entra por el ícono de siempre. Todo debe estar donde lo dejaste."),E("button","b d","No me dejó",function(){va(4)}));
+ if(n==3)a(E("h1","","Ahora hay que abrirlo."),E("p","","En las descargas, toca «Corroedores-nuevo-0.174» y luego «Actualizar»."),E("p","","Si Google ofrece analizarla, déjalo. Al final su botón dice «Instalar»: es lo mismo, no borra nada."),E("p","","Después, entra por el ícono de siempre. Todo debe estar donde lo dejaste."),E("button","b d","No me dejó",function(){va(4)}));
  if(n==4)a(E("h1","","Que nadie borre nada."),E("p","","En las descargas puede haber un «Corroedores» viejo. El que sirve es «Corroedores-nuevo-0.174»."),E("p","","Si aun así no deja, avísale a quien te lo mandó. No borres la app: se iría todo lo suyo."),E("button","b","Traer lo nuevo",function(){va(2)}))}
 function mira(){toc();va(1)}
 toca.onclick=mira;addEventListener("resize",function(){mide();pinta()});mide();
